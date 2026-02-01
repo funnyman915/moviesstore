@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movie, Review
+from .models import Movie, Review, Report
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
@@ -59,3 +59,24 @@ def delete_review(request, id, review_id):
     review = get_object_or_404(Review, id=review_id, user=request.user)
     review.delete()
     return redirect('movies.show', id=id)
+
+def report_review(request, id, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    report = Report()
+    if request.user == review.user:
+        return redirect('movies.show', id=id)
+    if request.method == 'GET':
+        template_data = {}
+        template_data['title'] = 'Report Review'
+        template_data['review'] = review
+        return render(request, 'movies/report_review.html', {'template_data': template_data})
+    elif request.method == 'POST':
+        report.reason = request.POST['reason']
+        report.original_comment = review.comment
+        report.movie = review.movie
+        report.user = request.user
+        report.original_user = review.user
+        report.save()
+        return redirect('movies.show', id=id)
+    else:
+        return redirect('movies.show', id=id)

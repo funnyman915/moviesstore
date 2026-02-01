@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-3">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col mx-auto mb-3">
+        <h2>Report Review</h2>
+        <hr />
+        <form method="POST">
+          {% csrf_token %}
+          <p>
+            <label for="comment">What did you find inappropriate about this post?</label>
+            <label for="comment" required class="form-control" id="comment">{{ template_data.review.comment }}</label>
+            <div style="margin-bottom: 40px;"></div>
+
+            <textarea name="reason" required class="form-control"></textarea>
+          </p>
+          <div class="text-start">
+            <button type="submit" class="btn btn-danger">Submit Report
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
